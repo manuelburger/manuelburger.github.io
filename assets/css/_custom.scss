@@ -252,6 +252,10 @@ h1, h2, h3, .single-title {
 .entry-title {
   font-weight: 600;
   line-height: 1.4;
+
+  a { color: inherit; }
+  a:hover { color: $accent; text-decoration: underline; }
+  @include dark { a:hover { color: $accent-dark; } }
 }
 
 .entry-meta {
