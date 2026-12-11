@@ -75,14 +75,14 @@ title = "Manuel Burger"
   dateFormat = "2006-01-02"
   title = "Manuel Burger"
   description = "Manuel Burger's Homepage"
-  images = ["/mbcreate_logo_small512.png"]
+  images = ["/mb-dark-512.png"]
 
   # Header config
   [params.header]
     desktopMode = "fixed"
     mobileMode = "auto"
     [params.header.title]
-      logo = "/mbcreate_logo_small512.png"
+      logo = "/mb-dark-128.png"
       name = "Manuel Burger"
       pre = "\t"
     #   post = ""
@@ -133,7 +133,7 @@ title = "Manuel Burger"
     # Home page profile
     [params.home.profile]
       enable = true
-      avatarURL = "/mbcreate_logo_small512.png"
+      avatarURL = "/mb-dark-512.png"
       # title shown in home page (HTML format is supported)
       # 主页显示的网站标题 (支持 HTML 格式)
       title = "2026 Apple Scholar | PhD Student in Machine Learning"
