@@ -9,7 +9,7 @@ description: ""
 license: ""
 images: []
 
-annotation: "Best Paper Award at ML4H Findings Track and invited talk for AI in Medicine at BIFOLD Institute"
+annotation: "Best Paper Award, ML4H 2025 Findings · Invited talk, AI in Medicine Workshop at Charité & BIFOLD"
 authorList: "Manuel Burger, Daphné Chopard, Gregor Lichtner, Malte Londschien, Fedor Sergeev, Moritz Fuchs, Hugo Yèche, Rita Kuznetsova, Martin Faltys, Eike Gerdes, Polina Leshetkina, Micha Christ, Moritz Schanz, Nora Göbel, Peter Bühlmann, Elias Grünewald, Felix Balzer, Gunnar Rätsch"
 publicationLink: "https://www.medrxiv.org/content/10.1101/2025.07.25.25331635"
 publicationVenue: "Working Paper on medRxiv"

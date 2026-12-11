@@ -359,3 +359,13 @@ h1, h2, h3, .single-title {
     @include dark { color: $muted-dark; border-bottom-color: $rule-dark; }
   }
 }
+
+// Second line of the profile title (e.g. fellowship)
+.home.home-flat .home-profile .home-title .home-title-sub {
+  display: inline-block;
+  margin-top: 0.15rem;
+  font-size: 1rem;
+  font-weight: 500;
+  color: $accent;
+  @include dark { color: $accent-dark; }
+}
