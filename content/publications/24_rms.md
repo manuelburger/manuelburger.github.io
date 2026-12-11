@@ -1,7 +1,7 @@
 ---
-title: "RMS: A ML-based system for ICU Respiratory Monitoring and Resource Planning"
-date: 2024-01-05T12:22:29+01:00
-lastmod: 2024-03-07T12:22:29+01:00
+title: "RMS: a ML-based system for ICU respiratory monitoring and resource planning"
+date: 2025-12-19T00:00:00+01:00
+lastmod: 2026-12-11T00:00:00+01:00
 draft: false
 author: ""
 authorLink: ""
@@ -10,8 +10,8 @@ license: ""
 images: []
 
 authorList: "Matthias Hüser, Xinrui Lyu, Martin Faltys, Alizée Pace, David Berger, Marine Hoche, Stephanie L Hyland, Hugo Yèche, Manuel Burger, Tobias M Merz, Gunnar Rätsch"
-publicationLink: "https://www.medrxiv.org/content/10.1101/2024.01.23.24301516v2"
-publicationVenue: "medRxiv"
+publicationLink: "https://doi.org/10.1038/s41746-025-02081-4"
+publicationVenue: "npj Digital Medicine"
 
 tags: []
 categories: []
