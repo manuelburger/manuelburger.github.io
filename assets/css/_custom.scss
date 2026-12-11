@@ -1,7 +1,37 @@
 // ==============================
 // Custom Styles
-// (Add CSS overrides here)
+// Flat, typographic layout: no cards or shadows, hairline rules,
+// one navy accent ($accent, defined in _override.scss).
 // ==============================
+
+$muted: #6b6b6b;
+$muted-dark: #8f8f93;
+$rule: #e6e6e6;
+$rule-dark: #3a3b3f;
+
+@mixin dark { [theme=dark] & { @content; } }
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "cv11", "ss01"; // Inter: single-storey a, open digits
+}
+
+// ---------- Header ----------
+
+header.desktop, header.mobile {
+  border-bottom: 1px solid $rule;
+  @include dark { border-bottom-color: $rule-dark; }
+}
+
+.header-title {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+header .menu-item {
+  font-weight: 500;
+}
 
 // Reduce navbar logo size
 header .logo {
@@ -21,4 +51,311 @@ header .logo {
 
 .header-title > a > div[style*="top: -4px"] {
   top: 0 !important;
+}
+
+// ---------- Headings ----------
+
+h1, h2, h3, .single-title {
+  letter-spacing: -0.015em;
+}
+
+// Theme adds a pulse animation to page titles; keep things still.
+.animate__animated {
+  animation: none !important;
+}
+
+// ---------- Home: intro ----------
+
+.home.home-flat {
+  .home-intro {
+    padding: 3.5rem 0 1rem;
+  }
+
+  .home-profile {
+    transform: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 6.5rem 1fr;
+    column-gap: 1.75rem;
+    align-items: center;
+    text-align: left;
+
+    .home-avatar {
+      grid-row: 1 / span 3;
+      padding: 0;
+
+      img {
+        width: 6.5rem;
+        box-shadow: none;
+        transition: none;
+
+        &:hover { transform: none; }
+      }
+    }
+
+    .home-title {
+      font-size: 1.35rem;
+      font-weight: 600;
+      line-height: 1.35;
+      padding: 0;
+      align-self: end;
+    }
+
+    .home-subtitle {
+      padding: 0.35rem 0 0;
+      color: $muted;
+      @include dark { color: $muted-dark; }
+    }
+
+    .links {
+      padding: 0.6rem 0 0;
+      font-size: 1.2rem;
+      align-self: start;
+
+      a { margin-right: 0.6rem; color: $muted; }
+      a:hover { color: $accent; }
+      @include dark {
+        a { color: $muted-dark; }
+        a:hover { color: $accent-dark; }
+      }
+    }
+  }
+
+  @media (max-width: 576px) {
+    .home-intro { padding-top: 2rem; }
+
+    .home-profile {
+      grid-template-columns: 1fr;
+      text-align: center;
+
+      .home-avatar { grid-row: auto; margin-bottom: 1rem; }
+      .home-title { font-size: 1.2rem; }
+      .links a { margin: 0 0.3rem; }
+    }
+  }
+}
+
+// ---------- Sections ----------
+
+.home-section {
+  margin-top: 3rem;
+}
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.5rem;
+  margin-bottom: 0.5rem;
+  border-bottom: 1px solid $rule;
+  @include dark { border-bottom-color: $rule-dark; }
+
+  h2 {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 600;
+  }
+}
+
+.section-more {
+  font-size: 0.9rem;
+  white-space: nowrap;
+  color: $accent !important;
+  @include dark { color: $accent-dark !important; }
+
+  &:hover { text-decoration: underline; }
+}
+
+// ---------- Publication entries ----------
+
+.pub {
+  padding: 0.9rem 0;
+
+  & + & {
+    border-top: 1px solid $rule;
+    @include dark { border-top-color: $rule-dark; }
+  }
+}
+
+.pub-title {
+  font-weight: 600;
+  line-height: 1.4;
+
+  a { color: inherit; }
+  a:hover { color: $accent; text-decoration: underline; }
+  @include dark { a:hover { color: $accent-dark; } }
+}
+
+.pub-authors {
+  margin-top: 0.25rem;
+  font-size: 0.93rem;
+  line-height: 1.5;
+  color: $muted;
+  @include dark { color: $muted-dark; }
+
+  strong {
+    font-weight: 600;
+    color: #1a1a1a;
+    @include dark { color: #e6e6e6; }
+  }
+}
+
+.pub-meta {
+  margin-top: 0.2rem;
+  font-size: 0.9rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.9rem;
+}
+
+.pub-venue {
+  font-style: italic;
+  color: #1a1a1a;
+  @include dark { color: #d6d6d6; }
+}
+
+.pub-note {
+  font-weight: 500;
+  color: $accent;
+  @include dark { color: $accent-dark; }
+}
+
+// ---------- Talks & awards ----------
+
+.entry {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr;
+  column-gap: 1.25rem;
+  padding: 0.9rem 0;
+
+  & + & {
+    border-top: 1px solid $rule;
+    @include dark { border-top-color: $rule-dark; }
+  }
+
+  @media (max-width: 576px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.entry-date {
+  font-size: 0.85rem;
+  color: $muted;
+  padding-top: 0.1rem;
+  font-variant-numeric: tabular-nums;
+  @include dark { color: $muted-dark; }
+}
+
+.entry-title {
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.entry-meta {
+  margin-top: 0.2rem;
+  font-size: 0.93rem;
+  color: $muted;
+  @include dark { color: $muted-dark; }
+}
+
+.entry-desc {
+  margin-top: 0.3rem;
+  font-size: 0.93rem;
+  color: $muted;
+  @include dark { color: $muted-dark; }
+}
+
+.entry-links {
+  margin-top: 0.35rem;
+  font-size: 0.9rem;
+
+  a {
+    color: $accent;
+    margin-right: 1rem;
+    @include dark { color: $accent-dark; }
+  }
+}
+
+// ---------- Posts ----------
+
+.post-row {
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+  padding: 1rem 0;
+
+  & + & {
+    border-top: 1px solid $rule;
+    @include dark { border-top-color: $rule-dark; }
+  }
+
+  @media (max-width: 576px) {
+    flex-direction: column-reverse;
+    gap: 0.75rem;
+  }
+}
+
+.post-row-body { flex: 1; min-width: 0; }
+
+.post-row-title {
+  font-weight: 600;
+  line-height: 1.4;
+
+  a { color: inherit; }
+  a:hover { color: $accent; text-decoration: underline; }
+  @include dark { a:hover { color: $accent-dark; } }
+}
+
+.post-row-summary {
+  margin-top: 0.3rem;
+  font-size: 0.93rem;
+  line-height: 1.5;
+  color: $muted;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  @include dark { color: $muted-dark; }
+}
+
+.post-row-meta {
+  margin-top: 0.3rem;
+  font-size: 0.85rem;
+  color: $muted;
+  @include dark { color: $muted-dark; }
+}
+
+.post-row-image {
+  flex-shrink: 0;
+  width: 160px;
+  height: 100px;
+  border: 1px solid $rule;
+  border-radius: 4px;
+  overflow: hidden;
+  @include dark { border-color: $rule-dark; }
+
+  img { width: 100%; height: 100%; object-fit: cover; }
+
+  @media (max-width: 576px) { width: 100%; height: 160px; }
+}
+
+// ---------- List pages (publications, talks, awards) ----------
+
+.list-flat {
+  .list-title {
+    font-size: 1.75rem;
+    font-weight: 600;
+    margin: 2.5rem 0 0.5rem;
+  }
+
+  .list-year-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: $muted;
+    margin: 2rem 0 0;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid $rule;
+    @include dark { color: $muted-dark; border-bottom-color: $rule-dark; }
+  }
 }

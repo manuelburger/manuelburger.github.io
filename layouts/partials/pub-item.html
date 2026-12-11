@@ -1,0 +1,50 @@
+{{- /*
+  One publication entry.
+  Usage: {{ partial "pub-item.html" (dict "Page" . "Short" true) }}
+  Short: on long author lists (more than $max names), show the first $head,
+         the site owner, and the last $tail authors, with "…" in between.
+*/ -}}
+{{- $p := .Page -}}
+{{- $me := "Manuel Burger" -}}
+{{- $max := 12 -}}
+{{- $head := 3 -}}
+{{- $tail := 2 -}}
+
+{{- $authors := split ($p.Params.authorList | default "") ", " -}}
+{{- $n := len $authors -}}
+{{- $shown := $authors -}}
+{{- if and .Short (gt $n $max) -}}
+    {{- $meIdx := -1 -}}
+    {{- range $i, $a := $authors -}}
+        {{- if hasPrefix $a $me -}}{{- $meIdx = $i -}}{{- end -}}
+    {{- end -}}
+    {{- $shown = first $head $authors -}}
+    {{- if and (ge $meIdx $head) (lt $meIdx (sub $n $tail)) -}}
+        {{- if gt $meIdx $head -}}{{- $shown = $shown | append "…" -}}{{- end -}}
+        {{- $shown = $shown | append (index $authors $meIdx) -}}
+        {{- if lt (add $meIdx 1) (sub $n $tail) -}}{{- $shown = $shown | append "…" -}}{{- end -}}
+    {{- else -}}
+        {{- $shown = $shown | append "…" -}}
+    {{- end -}}
+    {{- $shown = $shown | append (last $tail $authors) -}}
+{{- end -}}
+
+<article class="pub">
+    <div class="pub-title">
+        {{- with $p.Params.publicationLink -}}
+            <a href="{{ . }}">{{ $p.Title | emojify }}</a>
+        {{- else -}}
+            {{ $p.Title | emojify }}
+        {{- end -}}
+    </div>
+    <div class="pub-authors">
+        {{- range $i, $a := $shown -}}
+            {{- if $i }}, {{ end -}}
+            {{- if hasPrefix $a $me -}}<strong>{{ $a }}</strong>{{- else -}}{{ $a }}{{- end -}}
+        {{- end -}}
+    </div>
+    <div class="pub-meta">
+        {{- with $p.Params.publicationVenue -}}<span class="pub-venue">{{ . }}</span>{{- end -}}
+        {{- with $p.Params.annotation -}}<span class="pub-note">{{ . }}</span>{{- end -}}
+    </div>
+</article>

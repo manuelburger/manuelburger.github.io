@@ -1,0 +1,37 @@
+{{- /*
+  One dated row for talks and awards.
+  Usage: {{ partial "entry-row.html" (dict "Page" . "Kind" "talk"|"award" "Full" true) }}
+  Full: also show the description and slide/video links (list pages).
+*/ -}}
+{{- $p := .Page -}}
+{{- $place := slice -}}
+{{- with $p.Params.venue -}}{{- $place = $place | append . -}}{{- end -}}
+{{- with $p.Params.location -}}{{- $place = $place | append . -}}{{- end -}}
+
+<div class="entry">
+    <div class="entry-date">{{ $p.Date.Format "Jan 2006" }}</div>
+    <div class="entry-body">
+        <div class="entry-title">{{ $p.Title | emojify }}</div>
+        {{- $meta := slice -}}
+        {{- if eq .Kind "talk" -}}
+            {{- $meta = $meta | append ($p.Params.talkType | default "Talk") -}}
+            {{- with $p.Params.event -}}{{- $meta = $meta | append . -}}{{- end -}}
+        {{- end -}}
+        {{- with $place -}}{{- $meta = $meta | append (delimit . ", ") -}}{{- end -}}
+        <div class="entry-meta">{{ delimit $meta " · " }}</div>
+        {{- /* Award descriptions say what the award was for, so always show them. */ -}}
+        {{- if or .Full (eq .Kind "award") -}}
+            {{- with $p.Description -}}
+                <div class="entry-desc">{{ . }}</div>
+            {{- end -}}
+        {{- end -}}
+        {{- if .Full -}}
+            {{- if or $p.Params.slidesLink $p.Params.videoLink -}}
+                <div class="entry-links">
+                    {{- with $p.Params.slidesLink -}}<a href="{{ . }}" target="_blank" rel="noopener">Slides</a>{{- end -}}
+                    {{- with $p.Params.videoLink -}}<a href="{{ . }}" target="_blank" rel="noopener">Video</a>{{- end -}}
+                </div>
+            {{- end -}}
+        {{- end -}}
+    </div>
+</div>
