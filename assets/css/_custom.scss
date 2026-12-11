@@ -49,7 +49,9 @@ header .logo {
   align-items: center;
 }
 
-.header-title > a > div[style*="top: -4px"] {
+// Match the wrapper structurally: the production minifier rewrites the inline
+// style to "top:-4px", so an attribute selector on its text does not match.
+.header-title > a > div {
   top: 0 !important;
 }
 

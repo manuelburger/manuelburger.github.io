@@ -76,6 +76,8 @@ title = "Manuel Burger"
   title = "Manuel Burger"
   description = "Manuel Burger's Homepage"
   images = ["/mb-dark-512.png"]
+  # Hash CSS/JS file names so browsers never mix a cached old stylesheet with new pages
+  fingerprint = "sha256"
 
   # Header config
   [params.header]
