@@ -11,7 +11,13 @@
 <div class="entry">
     <div class="entry-date">{{ $p.Date.Format "Jan 2006" }}</div>
     <div class="entry-body">
-        <div class="entry-title">{{ $p.Title | emojify }}</div>
+        <div class="entry-title">
+            {{- with $p.Params.link -}}
+                <a href="{{ . }}" target="_blank" rel="noopener">{{ $p.Title | emojify }}</a>
+            {{- else -}}
+                {{ $p.Title | emojify }}
+            {{- end -}}
+        </div>
         {{- $meta := slice -}}
         {{- if eq .Kind "talk" -}}
             {{- $meta = $meta | append ($p.Params.talkType | default "Talk") -}}
