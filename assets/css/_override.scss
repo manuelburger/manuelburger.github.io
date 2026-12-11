@@ -1,8 +1,41 @@
 // ==============================
 // Override Variables
+// Flat, typographic look: Inter, near-black text, one navy accent.
 // ==============================
 
-// Blockquote - softer pastel blue tones
-$blockquote-color: #a8d4e6;        // Soft powder blue (light mode)
-$blockquote-color-dark: #7bb8cc;   // Muted sky blue (dark mode)
+$accent: #1f3a5f;
+$accent-dark: #9dbbe3;
 
+$global-font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+$header-title-font-family: $global-font-family;
+$global-font-size: 16px;
+$global-line-height: 1.6rem;
+
+$global-font-color: #1a1a1a;
+$global-font-color-dark: #d6d6d6;
+$global-font-secondary-color: #6b6b6b;
+$global-font-secondary-color-dark: #8f8f93;
+
+$global-link-color: #1a1a1a;
+$global-link-color-dark: #d6d6d6;
+$global-link-hover-color: $accent;
+$global-link-hover-color-dark: $accent-dark;
+
+$single-link-color: $accent;
+$single-link-color-dark: $accent-dark;
+$single-link-hover-color: #14273f;
+$single-link-hover-color-dark: #c9dbf3;
+
+$header-background-color: #fff;
+$header-background-color-dark: #292a2d;
+$header-hover-color: $accent;
+$header-hover-color-dark: #fff;
+
+$blockquote-color: $accent;
+$blockquote-color-dark: $accent-dark;
+
+$pagination-link-color: $accent;
+$pagination-link-color-dark: #d6d6d6;
+
+$selection-color: rgba(31, 58, 95, 0.15);
+$selection-color-dark: rgba(157, 187, 227, 0.3);

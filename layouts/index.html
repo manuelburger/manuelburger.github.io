@@ -1,174 +1,22 @@
 {{- define "content" -}}
     {{- $params := .Scratch.Get "params" -}}
-    {{- $profile := .Site.Params.home.profile -}}
-    {{- $publications := .Site.Params.home.publications -}}
-    {{- $awards := .Site.Params.home.awards -}}
-    {{- $talks := .Site.Params.home.talks -}}
-    {{- $posts := .Site.Params.home.posts -}}
+    {{- $home := .Site.Params.home -}}
 
-    <style>
-        .home-section-profile {
-            padding: 3rem 1.5rem;
-            margin-bottom: 2rem;
-        }
-        .home-section-publications,
-        .home-section-awards,
-        .home-section-talks,
-        .home-section-posts {
-            background-color: #f8f8f8;
-            padding: 2.5rem 1.5rem;
-            margin-bottom: 2rem;
-            border-radius: 8px;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
-        }
-        /* Dark mode support */
-        [theme=dark] .home-section-publications,
-        [theme=dark] .home-section-awards,
-        [theme=dark] .home-section-talks,
-        [theme=dark] .home-section-posts {
-            background-color: #353535;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.3);
-        }
-        .home-awards-grid, .home-talks-grid {
-            display: grid;
-            grid-template-columns: auto 1fr;
-            gap: 0;
-            align-items: stretch;
-        }
-        .home-grid-row {
-            display: contents;
-        }
-        .home-grid-row .home-badge-cell {
-            padding: 1rem 2rem 1rem 0;
-            border-bottom: 1px solid rgba(0,0,0,0.08);
-        }
-        .home-grid-row .home-content-cell {
-            padding: 1rem 0;
-            border-bottom: 1px solid rgba(0,0,0,0.08);
-        }
-        .home-grid-row:last-child .home-badge-cell,
-        .home-grid-row:last-child .home-content-cell {
-            border-bottom: none;
-        }
-        [theme=dark] .home-grid-row .home-badge-cell,
-        [theme=dark] .home-grid-row .home-content-cell {
-            border-bottom-color: rgba(255,255,255,0.1);
-        }
-        .home-badge-cell {
-            display: flex;
-            align-items: flex-start;
-        }
-        .home-content-cell {
-            display: flex;
-            flex-direction: column;
-            gap: 0.25rem;
-        }
-        .home-date-cell {
-            font-size: 0.85rem;
-            color: #6c7a89;
-            margin-top: 0.25rem;
-        }
-        @media (max-width: 576px) {
-            .home-awards-grid, .home-talks-grid {
-                grid-template-columns: 1fr;
-            }
-            .home-grid-row {
-                display: block;
-                padding: 1rem 0;
-                border-bottom: 1px solid rgba(0,0,0,0.08);
-            }
-            .home-grid-row:last-child {
-                border-bottom: none;
-            }
-            [theme=dark] .home-grid-row {
-                border-bottom-color: rgba(255,255,255,0.1);
-            }
-            .home-grid-row .home-badge-cell,
-            .home-grid-row .home-content-cell {
-                padding: 0;
-                border-bottom: none;
-            }
-            .home-badge-cell {
-                justify-self: start;
-                padding-right: 0;
-                margin-bottom: 0.5rem;
-            }
-        }
-        .home-post-card {
-            display: flex;
-            gap: 1.5rem;
-            padding: 1.25rem 0;
-            border-bottom: 1px solid rgba(0,0,0,0.08);
-        }
-        .home-post-card:last-child {
-            border-bottom: none;
-        }
-        [theme=dark] .home-post-card {
-            border-bottom-color: rgba(255,255,255,0.1);
-        }
-        .home-post-image {
-            flex-shrink: 0;
-            width: 180px;
-            height: 110px;
-            border-radius: 6px;
-            overflow: hidden;
-        }
-        .home-post-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-        .home-post-content {
-            flex: 1;
-            min-width: 0;
-        }
-        .home-post-title {
-            font-weight: 600;
-            font-size: 1.1rem;
-            margin-bottom: 0.5rem;
-            line-height: 1.3;
-        }
-        .home-post-title a {
-            text-decoration: none;
-        }
-        .home-post-summary {
-            color: #666;
-            font-size: 0.95rem;
-            line-height: 1.5;
-            display: -webkit-box;
-            -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-        }
-        [theme=dark] .home-post-summary {
-            color: #aaa;
-        }
-        .home-post-meta {
-            margin-top: 0.5rem;
-            font-size: 0.85rem;
-            color: #6c7a89;
-        }
-        @media (max-width: 576px) {
-            .home-post-card {
-                flex-direction: column;
-                gap: 1rem;
-            }
-            .home-post-image {
-                width: 100%;
-                height: 160px;
-            }
-        }
-    </style>
+    {{- /* Visible pages of a type, newest first, limited to n. */ -}}
+    {{- $recent := dict -}}
+    {{- range $type, $cfg := dict "publications" $home.publications "posts" $home.posts "talks" $home.talks "awards" $home.awards -}}
+        {{- $pages := where site.RegularPages "Type" $type -}}
+        {{- $pages = where $pages "Params.hiddenfromhomepage" "!=" true -}}
+        {{- $recent = merge $recent (dict $type ($pages.ByDate.Reverse | first ($cfg.paginate | default 3))) -}}
+    {{- end -}}
 
-    <div class="page home"{{ if ne $posts.enable false }} data-home="posts"{{ end }}>
-        {{- /* Profile Section */ -}}
-        {{- if ne $profile.enable false -}}
-            <div class="home-section-profile">
+    <div class="page home home-flat"{{ if ne $home.posts.enable false }} data-home="posts"{{ end }}>
+        {{- if ne $home.profile.enable false -}}
+            <section class="home-intro">
                 {{- partial "home/profile.html" . -}}
-            </div>
+            </section>
         {{- end -}}
 
-        {{- /* Content */ -}}
         {{- if .Content -}}
             <div class="single">
                 <div class="content" id="content">
@@ -177,228 +25,56 @@
             </div>
         {{- end -}}
 
-        {{- /* Publications Section */ -}}
-        {{- if ne $publications.enable false -}}
-            {{- $pubPages := where .Site.RegularPages "Type" "publications" -}}
-            {{- if .Site.Params.page.hiddenFromHomePage -}}
-                {{- $pubPages = where $pubPages "Params.hiddenfromhomepage" false -}}
-            {{- else -}}
-                {{- $pubPages = where $pubPages "Params.hiddenfromhomepage" "!=" true -}}
-            {{- end -}}
-            {{- $pubPages = $pubPages.ByDate.Reverse -}}
-            {{- $pubPages = $pubPages | first ($publications.paginate | default 5) -}}
-            {{- if $pubPages -}}
-                <div class="home-section-publications">
-                    <h2 class="single-title animate__animated animate__pulse animate__faster" style="font-size: 2.5rem; margin-bottom: 1.5rem;">
-                        <i class="fas fa-book" style="color: #6c7a89; margin-right: 0.5rem; font-size: 0.8em;"></i>
-                        Recent Publications
-                    </h2>
-                    {{- range $pubPages -}}
-                        <div class="container-fluid pb-4">
-                            <div class="row">
-                                <div class="col-sm-9 text-start">
-                                    <div class="text-wrap">
-                                        <a href="{{ .Params.publicationLink }}" class="text-wrap">
-                                            <span style="font-weight: bold;">
-                                                {{- .Title | emojify -}}
-                                            </span>
-                                        </a>
-                                        {{- if .Params.annotation -}}
-                                            <span style="font-style: italic; font-weight: bold; color:darkcyan">
-                                                ({{ .Params.annotation }})
-                                            </span>
-                                        {{- end -}}
-                                        <br>
-                                        <span style="color: grey;">{{ .Params.authorList }}</span>
-                                    </div>
-                                </div>
-                                <div class="col-sm-3 text-md-end text-sm-left">
-                                    <span style="color: #6c7a89">
-                                        {{ .Params.publicationVenue }}
-                                    </span>
-                                </div>
-                            </div>
-                        </div>
-                    {{- end -}}
-                    {{- with .Site.GetPage "/publications" -}}
-                        <div class="text-center mt-4 mb-2">
-                            <a href="{{ .RelPermalink }}" class="btn" style="background-color: darkcyan; color: white;">{{ T "viewAll" | default "View All" }}</a>
-                        </div>
-                    {{- end -}}
-                </div>
-            {{- end -}}
+        {{- if and (ne $home.publications.enable false) $recent.publications -}}
+            <section class="home-section">
+                {{- partial "section-head.html" (dict "Title" "Recent publications" "Link" (site.GetPage "/publications") "LinkText" "All publications") -}}
+                {{- range $recent.publications -}}
+                    {{- partial "pub-item.html" (dict "Page" . "Short" true) -}}
+                {{- end -}}
+            </section>
         {{- end -}}
 
-        {{- /* Posts Section */ -}}
-        {{- if ne $posts.enable false -}}
-            {{- $postPages := where .Site.RegularPages "Type" "posts" -}}
-            {{- if .Site.Params.page.hiddenFromHomePage -}}
-                {{- $postPages = where $postPages "Params.hiddenfromhomepage" false -}}
-            {{- else -}}
-                {{- $postPages = where $postPages "Params.hiddenfromhomepage" "!=" true -}}
-            {{- end -}}
-            {{- $postPages = $postPages.ByDate.Reverse -}}
-            {{- $postPages = $postPages | first ($posts.paginate | default 3) -}}
-            {{- if $postPages -}}
-                <div class="home-section-posts">
-                    <h2 class="single-title animate__animated animate__pulse animate__faster" style="font-size: 2.5rem; margin-bottom: 1.5rem;">
-                        <i class="fas fa-pencil-alt" style="color: #6c7a89; margin-right: 0.5rem; font-size: 0.8em;"></i>
-                        Recent Posts
-                    </h2>
-                    {{- range $postPages -}}
-                        <div class="home-post-card">
-                            {{- /* Featured image */ -}}
-                            {{- $image := .Params.featuredimagepreview | default .Params.featuredimage -}}
-                            {{- with .Resources.GetMatch "featured-image" -}}
-                                {{- $image = .RelPermalink -}}
-                            {{- end -}}
-                            {{- with .Resources.GetMatch "featured-image-preview" -}}
-                                {{- $image = .RelPermalink -}}
-                            {{- end -}}
-                            {{- if $image -}}
-                                <a href="{{ .RelPermalink }}" class="home-post-image">
-                                    <img src="{{ $image }}" alt="{{ .Title }}">
-                                </a>
-                            {{- end -}}
-                            <div class="home-post-content">
-                                <div class="home-post-title">
-                                    <a href="{{ .RelPermalink }}">{{ .Title | emojify }}</a>
-                                </div>
-                                <div class="home-post-summary">
-                                    {{- with .Description -}}
-                                        {{ . }}
-                                    {{- else -}}
-                                        {{ .Summary | plainify | truncate 200 }}
-                                    {{- end -}}
-                                </div>
-                                <div class="home-post-meta">
-                                    {{ .Date.Format "Jan 2, 2006" }}
-                                    {{- with .Params.categories -}}
-                                        · {{ index . 0 }}
-                                    {{- end -}}
-                                </div>
-                            </div>
-                        </div>
-                    {{- end -}}
-                    {{- with .Site.GetPage "/posts" -}}
-                        <div class="text-center mt-4 mb-2">
-                            <a href="{{ .RelPermalink }}" class="btn" style="background-color: darkcyan; color: white;">{{ T "viewAll" | default "View All" }}</a>
-                        </div>
-                    {{- end -}}
-                </div>
-            {{- end -}}
+        {{- if and (ne $home.talks.enable false) $recent.talks -}}
+            <section class="home-section">
+                {{- partial "section-head.html" (dict "Title" "Recent talks" "Link" (site.GetPage "/talks") "LinkText" "All talks") -}}
+                {{- range $recent.talks -}}
+                    {{- partial "entry-row.html" (dict "Page" . "Kind" "talk") -}}
+                {{- end -}}
+            </section>
         {{- end -}}
 
-        {{- /* Talks Section */ -}}
-        {{- if ne $talks.enable false -}}
-            {{- $talkPages := where .Site.RegularPages "Type" "talks" -}}
-            {{- if .Site.Params.page.hiddenFromHomePage -}}
-                {{- $talkPages = where $talkPages "Params.hiddenfromhomepage" false -}}
-            {{- else -}}
-                {{- $talkPages = where $talkPages "Params.hiddenfromhomepage" "!=" true -}}
-            {{- end -}}
-            {{- $talkPages = $talkPages.ByDate.Reverse -}}
-            {{- $talkPages = $talkPages | first ($talks.paginate | default 3) -}}
-            {{- if $talkPages -}}
-                <div class="home-section-talks">
-                    <h2 class="single-title animate__animated animate__pulse animate__faster" style="font-size: 2.5rem; margin-bottom: 1.5rem;">
-                        <i class="fas fa-microphone-alt" style="color: #6c7a89; margin-right: 0.5rem; font-size: 0.8em;"></i>
-                        Recent Talks
-                    </h2>
-                    <div class="home-talks-grid">
-                        {{- range $talkPages -}}
-                            <div class="home-grid-row">
-                                <div class="home-badge-cell">
-                                    <span style="background-color: #e8e8e8; color: #555; padding: 0.25rem 0.75rem; border-radius: 4px; font-size: 0.85rem; font-weight: 600; display: inline-block;">
-                                        {{ .Params.talkType | default "Talk" }}
-                                    </span>
-                                </div>
-                                <div class="home-content-cell">
-                                    <div>
-                                        <span style="font-weight: bold;">
-                                            {{- .Title | emojify -}}
-                                        </span>
-                                    </div>
-                                    <div>
-                                        <span style="color: darkcyan;">{{ .Params.event }}</span>
-                                        {{- if or .Params.venue .Params.location -}}
-                                            <span style="color: #6c7a89;">
-                                                @ {{ if and .Params.venue .Params.location }}
-                                                    {{ .Params.venue }}, {{ .Params.location }}
-                                                {{ else }}
-                                                    {{ .Params.venue }}{{ .Params.location }}
-                                                {{ end }}
-                                            </span>
-                                        {{- end -}}
-                                    </div>
-                                    <div class="home-date-cell">
-                                        {{ .Date.Format "Jan 2006" }}
-                                    </div>
-                                </div>
+        {{- if and (ne $home.awards.enable false) $recent.awards -}}
+            <section class="home-section">
+                {{- partial "section-head.html" (dict "Title" "Awards & honors" "Link" (site.GetPage "/awards") "LinkText" "All awards") -}}
+                {{- range $recent.awards -}}
+                    {{- partial "entry-row.html" (dict "Page" . "Kind" "award") -}}
+                {{- end -}}
+            </section>
+        {{- end -}}
+
+        {{- if and (ne $home.posts.enable false) $recent.posts -}}
+            <section class="home-section">
+                {{- partial "section-head.html" (dict "Title" "Posts" "Link" (site.GetPage "/posts") "LinkText" "All posts") -}}
+                {{- range $recent.posts -}}
+                    {{- $image := .Params.featuredimagepreview | default .Params.featuredimage -}}
+                    {{- with .Resources.GetMatch "featured-image" -}}{{- $image = .RelPermalink -}}{{- end -}}
+                    {{- with .Resources.GetMatch "featured-image-preview" -}}{{- $image = .RelPermalink -}}{{- end -}}
+                    <article class="post-row">
+                        <div class="post-row-body">
+                            <div class="post-row-title"><a href="{{ .RelPermalink }}">{{ .Title | emojify }}</a></div>
+                            <div class="post-row-summary">
+                                {{- with .Description -}}{{ . }}{{- else -}}{{ .Summary | plainify | truncate 200 }}{{- end -}}
                             </div>
+                            <div class="post-row-meta">{{ .Date.Format "Jan 2, 2006" }}</div>
+                        </div>
+                        {{- with $image -}}
+                            <a href="{{ $.RelPermalink }}" class="post-row-image" tabindex="-1" aria-hidden="true">
+                                <img src="{{ . }}" alt="" loading="lazy">
+                            </a>
                         {{- end -}}
-                    </div>
-                    {{- with .Site.GetPage "/talks" -}}
-                        <div class="text-center mt-4 mb-2">
-                            <a href="{{ .RelPermalink }}" class="btn" style="background-color: darkcyan; color: white;">{{ T "viewAll" | default "View All" }}</a>
-                        </div>
-                    {{- end -}}
-                </div>
-            {{- end -}}
-        {{- end -}}
-
-        {{- /* Awards Section */ -}}
-        {{- if ne $awards.enable false -}}
-            {{- $awardPages := where .Site.RegularPages "Type" "awards" -}}
-            {{- if .Site.Params.page.hiddenFromHomePage -}}
-                {{- $awardPages = where $awardPages "Params.hiddenfromhomepage" false -}}
-            {{- else -}}
-                {{- $awardPages = where $awardPages "Params.hiddenfromhomepage" "!=" true -}}
-            {{- end -}}
-            {{- $awardPages = $awardPages.ByDate.Reverse -}}
-            {{- $awardPages = $awardPages | first ($awards.paginate | default 3) -}}
-            {{- if $awardPages -}}
-                <div class="home-section-awards">
-                    <h2 class="single-title animate__animated animate__pulse animate__faster" style="font-size: 2.5rem; margin-bottom: 1.5rem;">
-                        <i class="fas fa-trophy" style="color: #6c7a89; margin-right: 0.5rem; font-size: 0.8em;"></i>
-                        Awards & Honors
-                    </h2>
-                    <div class="home-awards-grid">
-                        {{- range $awardPages -}}
-                            <div class="home-grid-row">
-                                <div class="home-badge-cell">
-                                    <span style="background-color: #e8e8e8; color: #555; padding: 0.25rem 0.75rem; border-radius: 4px; font-size: 0.85rem; font-weight: 600; display: inline-block;">
-                                        {{ .Params.awardType | default "Award" }}
-                                    </span>
-                                </div>
-                                <div class="home-content-cell">
-                                    <div>
-                                        <span style="font-weight: bold;">
-                                            {{- .Title | emojify -}}
-                                        </span>
-                                        <span style="color: #6c7a89; margin-left: 0.5rem;">
-                                            @ {{ .Params.venue }}
-                                        </span>
-                                    </div>
-                                    {{- if .Params.description -}}
-                                        <div style="color: grey; font-size: 0.8rem; margin-top: 0.25rem;">
-                                            {{ .Params.description }}
-                                        </div>
-                                    {{- end -}}
-                                    <div class="home-date-cell">
-                                        {{ .Date.Format "Jan 2006" }}
-                                    </div>
-                                </div>
-                            </div>
-                        {{- end -}}
-                    </div>
-                    {{- with .Site.GetPage "/awards" -}}
-                        <div class="text-center mt-4 mb-2">
-                            <a href="{{ .RelPermalink }}" class="btn" style="background-color: darkcyan; color: white;">{{ T "viewAll" | default "View All" }}</a>
-                        </div>
-                    {{- end -}}
-                </div>
-            {{- end -}}
+                    </article>
+                {{- end -}}
+            </section>
         {{- end -}}
     </div>
 {{- end -}}

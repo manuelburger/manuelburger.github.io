@@ -136,7 +136,7 @@ title = "Manuel Burger"
       avatarURL = "/mb-dark-512.png"
       # title shown in home page (HTML format is supported)
       # 主页显示的网站标题 (支持 HTML 格式)
-      title = "2026 Apple Scholar | PhD Student in Machine Learning"
+      title = "PhD Student in Machine Learning, ETH Zürich<br><span class=\"home-title-sub\">Apple Scholar in AI/ML 2026</span>"
       subtitle = "Driven to solve challenging health care problems with machine learning solutions"
       typeit = false
       social = true

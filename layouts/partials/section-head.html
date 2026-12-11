@@ -1,0 +1,7 @@
+{{- /* Section heading with an optional "All …" link. Usage: dict "Title" "…" "Link" page "LinkText" "…" */ -}}
+<div class="section-head">
+    <h2>{{ .Title }}</h2>
+    {{- with .Link -}}
+        <a class="section-more" href="{{ .RelPermalink }}">{{ $.LinkText | default "View all" }} →</a>
+    {{- end -}}
+</div>
