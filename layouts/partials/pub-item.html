@@ -47,4 +47,10 @@
         {{- with $p.Params.publicationVenue -}}<span class="pub-venue">{{ . }}</span>{{- end -}}
         {{- with $p.Params.annotation -}}<span class="pub-note">{{ . }}</span>{{- end -}}
     </div>
+    {{- if or $p.Params.codeLink $p.Params.docsLink -}}
+        <div class="entry-links">
+            {{- with $p.Params.codeLink -}}<a href="{{ . }}" target="_blank" rel="noopener">Code</a>{{- end -}}
+            {{- with $p.Params.docsLink -}}<a href="{{ . }}" target="_blank" rel="noopener">Docs</a>{{- end -}}
+        </div>
+    {{- end -}}
 </article>

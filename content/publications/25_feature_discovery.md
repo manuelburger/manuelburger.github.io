@@ -11,7 +11,7 @@ images: []
 
 
 authorList: "Fedor Sergeev, Manuel Burger, Polina Leshetkina, Vincent Fortuin, Gunnar Rätsch, Rita Kuznetsova"
-publicationLink: "https://arxiv.org/abs/2511.08260"
+publicationLink: "https://proceedings.mlr.press/v297/sergeev26a.html"
 publicationVenue: "ML4H 2025 (PMLR)"
 
 tags: []

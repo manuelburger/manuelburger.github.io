@@ -10,7 +10,7 @@ license: ""
 images: []
 
 authorList: "Marine Hoche, Olga Mineeva, Manuel Burger, Alessandro Blasimme, Gunnar Rätsch"
-publicationLink: "https://www.medrxiv.org/content/10.1101/2024.02.08.24302458v1"
+publicationLink: "https://proceedings.mlr.press/v248/hoche24a.html"
 publicationVenue: "CHIL 2024 (PMLR)"
 
 tags: []
