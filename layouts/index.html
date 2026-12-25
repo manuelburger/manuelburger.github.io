@@ -56,6 +56,7 @@
             <section class="home-section">
                 {{- partial "section-head.html" (dict "Title" "Posts" "Link" (site.GetPage "/posts") "LinkText" "All posts") -}}
                 {{- range $recent.posts -}}
+                    {{- $link := .RelPermalink -}}
                     {{- $image := .Params.featuredimagepreview | default .Params.featuredimage -}}
                     {{- with .Resources.GetMatch "featured-image" -}}{{- $image = .RelPermalink -}}{{- end -}}
                     {{- with .Resources.GetMatch "featured-image-preview" -}}{{- $image = .RelPermalink -}}{{- end -}}
@@ -68,7 +69,7 @@
                             <div class="post-row-meta">{{ .Date.Format "Jan 2, 2006" }}</div>
                         </div>
                         {{- with $image -}}
-                            <a href="{{ $.RelPermalink }}" class="post-row-image" tabindex="-1" aria-hidden="true">
+                            <a href="{{ $link }}" class="post-row-image" tabindex="-1" aria-hidden="true">
                                 <img src="{{ . }}" alt="" loading="lazy">
                             </a>
                         {{- end -}}
